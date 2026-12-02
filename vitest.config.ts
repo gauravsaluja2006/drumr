@@ -15,7 +15,7 @@ export default mergeConfig(
         exclude: ['src/main.tsx', 'src/**/index.ts', 'src/**/*.d.ts'],
         thresholds: {
           lines: 80,
-          'src/{engine,midi,mapping,kits}/**': { lines: 90, branches: 85 },
+          'src/{engine,midi,mapping,kits,notation}/**': { lines: 90, branches: 85 },
         },
       },
     },

@@ -89,6 +89,7 @@ const SHORTCUTS: [string, string][] = [
   ['M', 'Edit pad layout'],
   ['L', 'Loop: record / close / overdub'],
   ['Shift + L', 'Loop: stop / play'],
+  ['N', 'Show or hide the drum notation'],
   ['`', 'Debug panel'],
 ];
 

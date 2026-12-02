@@ -36,7 +36,7 @@ Principles:
 }
 ```
 
-Group colours (used for pad label dots and mixer strips, never for pad fill):
+Group colours (used for pad label dots, mixer strips and notation noteheads, never for pad fill):
 kick `#ff7a1a`, snare `#ff4d6d`, hihat `#ffd23f`, toms `#4dd4ff`, cymbals `#b48bff`, perc `#3ddc84`.
 
 Typography: Inter 400/500/600 for UI; JetBrains Mono for note numbers, dB values, latency. Sizes: 12 / 14 / 16 / 20 / 28 / 40 px. Line height 1.4. Letter-spacing −0.01em on headings.
@@ -129,6 +129,14 @@ Phone (< 768 px): grid full width, status bar condensed to icons, columns become
 - One main button whose label is the next action: `● Record loop` → (armed) `Hit a pad to start…` with a dashed `--accent` border → (recording) `■ Close loop` with an `--err` border and a mono running time → (playing) `● Overdub` → (overdubbing) `Overdubbing: press to finish` with an `--err` border → (stopped) `▶ Play loop`. Key `L`; `Shift+L` stops/plays. MIDI-learnable: record/close/overdub, play, stop, stop/play (one button), undo, clear; Play never restarts a loop that is already playing.
 - While a loop plays: a 4 px position bar (`--accent`, `--err` while overdubbing) and `■ Stop`; `↶ Undo` when there are overdub layers; `✕ Clear` whenever there is something to clear; the loop length and layer count in mono `--fg-2`.
 - With no loop: a "Length" select, "As played" or "Whole bars at N BPM" (the rotation tempo).
+
+### 4.12 Notation (teaching view, above the pads; toggle `♪ Notation` beside the looper button, or `N`)
+- Off by default; the choice persists. Toggle pressed: `--accent` border and text. When on, the pad grid gives it room (desktop reserve 600 px, 540 px under 800 px tall).
+- Panel (`--bg-1`, `--line` border, `--radius-l`): header "NOTATION" (12 px, `--fg-2`, uppercase), the mode in mono `--fg-2` ("Live · bars 3–4" or "Loop · 2 bars · line 1/2"), then Tempo input (the shared tempo), Tap, and Clear (live only).
+- Staff: five `--fg-2` lines, percussion clef, 4/4, bar numbers in mono 9 px `--fg-2`. Two bars per line (one under 640 px wide). Common drum-set notation: kick bottom space, snare third space, toms on their lines and spaces, hi-hat x above the staff (`o` open, `ø` half open), pedal hi-hat x below, ride x on the top line (bell: hollow diamond), crashes x on ledger lines; rimshot is a slashed head, side stick a circled x. Hands are stemmed up, feet down. Noteheads take their group colour; stems, beams, rests and marks are `--fg-1`.
+- Rhythm: hits snap to the nearest sixteenth; each note lasts until the next stroke in its voice within the beat; notes in a beat are beamed (16th beams where needed), lone notes get flags, gaps get rests. Accent `>` for a stroke clearly above the passage's typical velocity, parentheses for a ghost note clearly below it.
+- Live: the first hit after a 2-bar pause is bar 1, beat 1; a 1.5 px `--accent` playhead runs while playing, the page turns every line, and after a bar of silence the playhead stops and the last page stays. A playing loop is written as the loop itself (stays still, the playhead loops over it).
+- Legend under the staff: the drums in view, each with its notehead, top of the staff first. Empty: "Play to write it out. Your first hit is bar 1, beat 1; hits snap to sixteenths at N BPM."
 
 ### 4.11 Settings (slide-over, same Dialog as §4.8; header "Settings" button or `,`)
 - Tabs: **Sound** (current kit: Space = effect rows with toggle, description, amount %, 0–100 % slider, "Use on all kits"; Drums = Tune −12…+12 st and Length 10 %…Natural per group in the kit, two columns, double-click resets; Feel = "Natural variation" checkbox; "Reset <kit> to its recommended sound"), **Playing** (Pad feel = §4.6; Hi-hat pedal = §4.5 with settings; Pad layout select and "Edit layout" which closes Settings and opens the editor; Looper length; keyboard shortcut list), **Controller** (§4.8a MIDI learn).

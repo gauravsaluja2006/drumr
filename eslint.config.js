@@ -33,7 +33,7 @@ export default tseslint.config(
   },
   {
     // Pure modules must stay framework-free so they can be unit-tested with fakes.
-    files: ['src/{engine,midi,mapping,kits}/**/*.ts'],
+    files: ['src/{engine,midi,mapping,kits,notation}/**/*.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

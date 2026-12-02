@@ -67,6 +67,7 @@ drumr/
 │   │   ├── schema.ts
 │   │   ├── loader.ts
 │   │   └── index.ts
+│   ├── notation/              # PURE drum notation: staff positions, rhythm, quantisation (ADR-43)
 │   ├── state/                 # Zustand stores
 │   ├── ui/                    # React components (presentational + containers)
 │   │   ├── PadGrid/
@@ -87,7 +88,7 @@ drumr/
 └── .github/workflows/ci.yml
 ```
 
-Rule: `src/engine`, `src/midi`, `src/mapping`, `src/kits` must not import React or DOM-only globals except through the injectable interfaces in `audioContext.ts`/`MidiManager.ts`. This is what makes them unit-testable.
+Rule: `src/engine`, `src/midi`, `src/mapping`, `src/kits`, `src/notation` must not import React or DOM-only globals except through the injectable interfaces in `audioContext.ts`/`MidiManager.ts`. This is what makes them unit-testable.
 
 ## 3. Core concepts
 
@@ -318,3 +319,4 @@ Device selection, last device id, mapping, settings are persisted in `localStora
 | ADR-40 | Velocity gain relative to the layer: `(v / layer.hivel)^1.5` instead of `v/127`. Per-hit humanize (±1 dB, ±8 cents, no timing change). Tune (±12 st) and length (10–100 %) per group per kit. Acoustic kits rebuilt deeper: 8–12 velocity layers, up to 3 round robins, longer tails (61.8 MB total, each ≤ 30 MB) | Linear `v/127` on every layer; DrumGizmo power-sorted hit pool with closest-match picking | Samples already carry their recorded loudness (the pipeline applies one kit-wide gain), so linear gain attenuated soft hits twice. Layer-relative gain keeps the top of each layer at 0 dB and makes layer seams smooth. More layers and round robins are the biggest realism win for live playing; the hit-pool picker can come later |
 | ADR-41 | Recommended sound per kit: every kit starts with a little Room and Hall (acoustic 45 %/25 %, drum machines 30 %/15 %; `src/kits/soundDefaults.ts`). Effects resolve as kit's own → shared default ("Use on all kits") → recommended. Settings v2 migration drops v1 effect settings (which meant all off). "Reset to recommended" clears a kit's effects and mix | Effects off by default; per-kit defaults in the kit manifest | Kits sound finished out of the box without any setup. A table keyed by kit style needs no kit rebuild |
 | ADR-42 | Home screen shows only what is played with: kit list, pads, looper button, mixer strip with output meter, effect on/off toggles, hi-hat meter. Everything set once moves into a Settings slide-over with Sound / Playing / Controller tabs (effect amounts, tune and length, natural variation, pad feel, hi-hat controller, pad layout and editor, loop length, MIDI learn, shortcuts). Pads show their group colour. The output meter reads an AnalyserNode only while something sounds | Velocity, hi-hat settings and layout controls on the home screen | Owner: a live play-along instrument should not be cluttered with settings. An always-running meter loop also stalled fake-clock tests and costs battery when idle |
+| ADR-43 | Drum notation (teaching view), toggled with a header-row button or `N`, off by default, persisted. Pure logic in `src/notation/` (staff positions per voice, 16th-grid rhythm with beams and rests, quantisation), runtime in `src/app/notation.ts`, SVG drawing in `src/ui/Notation/` (lazy chunk). Live hits snap to the nearest sixteenth at the shared tempo (`rotation.bpm`); the first hit after a 2-bar pause is bar 1, beat 1. A playing loop is written from its own events (CC hi-hat resolved by replaying the recorded pedal positions), as the nearest whole number of bars, with a playhead. Hands stems up, feet stems down; noteheads in group colours; accents and ghosts relative to the passage's median velocity | Time-proportional piano roll; a notation library (VexFlow, abcjs); fixed velocity thresholds for accents | Standard drum notation is what teachers and method books use. A library would add a runtime dependency (~200 kB) for a fixed 4/4 drum staff that is ~400 lines of SVG. The velocity curve shifts output velocity (100 → 115), so fixed thresholds accented normal playing. The hit listener only pushes to an array; React hears about it on the next frame (CLAUDE.md hot-path rule) |

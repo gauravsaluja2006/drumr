@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Drum notation for teaching
+- `♪ Notation` (or `N`) shows a staff above the pads that writes out what you play in standard drum notation: kick, snare, toms, hi-hat (open, half and pedal), ride, crashes, each in its usual place, hands stemmed up and feet down, noteheads in the pad colours, with a legend of the drums in view (ADR-43).
+- Hits snap to sixteenths at the tempo you set (field and Tap in the panel); beams, flags and rests are written per beat; accents and ghost notes are marked relative to how hard you play overall.
+- Your first hit is bar 1, beat 1; the page turns every two bars (one on phones). While a loop plays, the staff shows the loop itself with a playhead running over it, overdubs included.
+- Off by default; it stays on across reloads once you turn it on.
+
 ### Live playing: feel, sound and a simpler screen
 - Soft hits keep their natural loudness: velocity now shapes level only within each recorded layer, instead of turning soft samples down a second time (ADR-40).
 - Natural variation: every hit differs a touch in level (±1 dB) and pitch (±8 cents), so fast repeats never sound machine-gunned. On by default; Settings › Sound.

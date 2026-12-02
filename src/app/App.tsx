@@ -31,6 +31,7 @@ const MappingEditor = lazy(() =>
   import('@/ui/MappingEditor/MappingEditor').then((m) => ({ default: m.MappingEditor })),
 );
 const Settings = lazy(() => import('@/ui/Settings/Settings').then((m) => ({ default: m.Settings })));
+const Notation = lazy(() => import('@/ui/Notation/Notation').then((m) => ({ default: m.Notation })));
 const DebugPanel = lazy(() => import('@/ui/DebugPanel/DebugPanel').then((m) => ({ default: m.DebugPanel })));
 
 function Panel({
@@ -70,6 +71,8 @@ export function App() {
   const settingsOpen = useUiStore((s) => s.settings !== null);
   const { editing, selectedPad, learning, setEditing } = useUiStore();
   const desktop = useMediaQuery(DESKTOP, true);
+  const notation = useSettingsStore((s) => s.notation);
+  const setNotation = useSettingsStore((s) => s.setNotation);
 
   // "m" toggles the layout editor ("e" is a pad key), "`" the debug panel; Escape closes the editor.
   useEffect(() => {
@@ -82,7 +85,10 @@ export function App() {
       else if (e.key === 'L' && !e.repeat) loopStopPlay(e.timeStamp || performance.now());
       else if (e.key === ',' && !document.querySelector('[role="dialog"]'))
         useUiStore.getState().openSettings('sound');
-      else if (e.key === 'm' || e.key === 'M') setEditing(!useUiStore.getState().editing);
+      else if ((e.key === 'n' || e.key === 'N') && !e.repeat) {
+        const s = useSettingsStore.getState();
+        s.setNotation(!s.notation);
+      } else if (e.key === 'm' || e.key === 'M') setEditing(!useUiStore.getState().editing);
       else if (
         e.key === 'Escape' &&
         useUiStore.getState().editing &&
@@ -185,9 +191,20 @@ export function App() {
         )}
         <div
           className={`flex flex-col items-center justify-center gap-4 ${
-            desktop ? '[--grid-reserve:400px] [@media(max-height:800px)]:[--grid-reserve:340px]' : ''
+            !desktop
+              ? notation
+                ? '[--grid-reserve:420px]'
+                : ''
+              : notation
+                ? '[--grid-reserve:600px] [@media(max-height:800px)]:[--grid-reserve:540px]'
+                : '[--grid-reserve:400px] [@media(max-height:800px)]:[--grid-reserve:340px]'
           }`}
         >
+          {notation && (
+            <Suspense fallback={<p className="text-fg-1">Loading notation…</p>}>
+              <Notation />
+            </Suspense>
+          )}
           <PadGrid
             pads={pads}
             disabled={status !== 'ready'}
@@ -195,7 +212,20 @@ export function App() {
             learning={learning}
             onHit={hitPad}
           />
-          <LoopBar />
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <LoopBar />
+            <button
+              type="button"
+              aria-pressed={notation}
+              onClick={() => setNotation(!notation)}
+              title="Show the drum notation of what you play (N)"
+              className={`rounded-m border px-3 py-1.5 text-xs hover:bg-bg-3 ${
+                notation ? 'border-accent text-accent' : 'border-line text-fg-1 hover:text-fg-0'
+              }`}
+            >
+              ♪ Notation <span className="ml-1 hidden font-mono text-fg-2 lg:inline">N</span>
+            </button>
+          </div>
           {desktop && (
             <section aria-label="Mixer" className="w-full">
               <Mixer layout="strip" />

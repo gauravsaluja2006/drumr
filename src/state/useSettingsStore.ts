@@ -64,6 +64,9 @@ interface SettingsState {
   fxDefault: FxSettings | null;
   /** Small per-hit level and pitch variation (natural feel). */
   humanize: boolean;
+  /** Drum notation staff above the pads (teaching view). */
+  notation: boolean;
+  setNotation: (on: boolean) => void;
   setHumanize: (on: boolean) => void;
   /** Back to the recommended sound for a kit: effects, tune and length, volumes. */
   resetKitSound: (kitId: string) => void;
@@ -88,6 +91,8 @@ export const useSettingsStore = create<SettingsState>()(
       fx: {},
       fxDefault: null,
       humanize: true,
+      notation: false,
+      setNotation: (on) => set({ notation: on }),
       setHumanize: (on) => set({ humanize: on }),
       resetKitSound: (kitId) =>
         set((s) => {
